@@ -43,6 +43,45 @@
   /* ---------- Dynamic year ---------- */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  /* ---------- Background design elements: drift + sway with scroll ---------- */
+  (function () {
+    var layer = doc.querySelector('.bg-shapes');
+    if (!layer) return;
+    var shapes = Array.prototype.slice.call(layer.querySelectorAll('.bgs')).map(function (el) {
+      return {
+        el: el,
+        y: parseFloat(el.style.getPropertyValue('--y')) / 100 || 0,  // start position, share of the viewport height
+        depth: parseFloat(el.getAttribute('data-depth')) || 0.2,
+        rot: parseFloat(el.getAttribute('data-rot')) || 0,  // sway amplitude in degrees
+        phase: Math.random() * 6.28,
+        size: 0
+      };
+    });
+    var vh = window.innerHeight, vw = 0, lastY = -1;
+    function measure() {
+      if (window.innerWidth === vw) return;  // ignore mobile URL-bar height changes, which would make shapes jump
+      vw = window.innerWidth; vh = window.innerHeight; lastY = -1;
+      for (var i = 0; i < shapes.length; i++) shapes[i].size = shapes[i].el.offsetHeight + 40;
+    }
+    measure();
+    window.addEventListener('resize', measure, { passive: true });
+    function frame() {
+      var y = reduceMotion ? 0 : (window.scrollY || window.pageYOffset || 0);
+      if (y !== lastY) {
+        lastY = y;
+        for (var i = 0; i < shapes.length; i++) {
+          var sh = shapes[i];
+          // Wrap through [-size, vh + size]: a shape leaves at the top and comes back from below, never jumping on screen
+          var range = vh + sh.size * 2;
+          var pos = (((sh.y * vh - y * sh.depth + sh.size) % range) + range) % range - sh.size;
+          sh.el.style.transform = 'translate3d(0,' + pos.toFixed(1) + 'px,0) rotate(' + (Math.sin(y * 0.0018 + sh.phase) * sh.rot).toFixed(2) + 'deg)';
+        }
+      }
+      if (!reduceMotion) requestAnimationFrame(frame);
+    }
+    frame();
+  })();
+
   /* ---------- Smooth scroll (Lenis) ---------- */
   var lenis = null;
   if (!reduceMotion && typeof window.Lenis === 'function') {
@@ -51,22 +90,6 @@
     requestAnimationFrame(raf);
   }
 
-  /* ---------- Film grain texture (generated once, ~6 KB) ---------- */
-  if (!reduceMotion && doc.querySelector('.film-grain')) {
-    try {
-      var gc = doc.createElement('canvas');
-      gc.width = gc.height = 160;
-      var gx = gc.getContext('2d');
-      var gd = gx.createImageData(160, 160);
-      for (var gi = 0; gi < gd.data.length; gi += 4) {
-        var v = Math.random() * 255;
-        gd.data[gi] = gd.data[gi + 1] = gd.data[gi + 2] = v;
-        gd.data[gi + 3] = 255;
-      }
-      gx.putImageData(gd, 0, 0);
-      root.style.setProperty('--grain', 'url(' + gc.toDataURL('image/png') + ')');
-    } catch (e) { /* grain is decorative */ }
-  }
 
   /* ---------- Opening title sequence (once per session) ---------- */
   var introDone = !root.classList.contains('intro-on');
@@ -115,11 +138,11 @@
     el.addEventListener('wheel', close, { passive: true });
     el.addEventListener('touchmove', close, { passive: true });
 
-    // play for at least 1.6 s, and until the first hero frame is ready (max 3 s)
+    // play for at least 1 s, and until the first hero frame is ready (max 1.8 s)
     var minDone = false, frameReady = false;
     var maybeClose = function () { if (minDone && frameReady) close(); };
-    setTimeout(function () { minDone = true; maybeClose(); }, 1600);
-    setTimeout(close, 3000);
+    setTimeout(function () { minDone = true; maybeClose(); }, 1000);
+    setTimeout(close, 1800);
     var first = new Image();
     first.onload = first.onerror = function () { frameReady = true; maybeClose(); };
     first.src = 'webp/prakash-portfolio_00000.webp';

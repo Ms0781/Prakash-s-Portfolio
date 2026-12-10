@@ -1622,6 +1622,17 @@
         gap: 1.25rem;
       }
     }
+    /* Logo exploration */
+    .logo-exploration { margin-top: 40px; }
+    .logo-exploration .brand-title { margin-bottom: 8px; }
+    .logo-concept-strip { margin: 20px 0 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; background: #fff; cursor: zoom-in; }
+    .logo-concept-strip img { display: block; width: 100%; height: auto; }
+    .logo-concept-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .logo-concept { margin: 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-surface); cursor: zoom-in; transition: transform .3s ease, border-color .3s ease; }
+    .logo-concept:hover { transform: translateY(-3px); border-color: var(--border-gold); }
+    .logo-concept img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; }
+    .logo-concept figcaption { padding: 10px 12px; font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); }
+    @media (max-width: 900px) { .logo-concept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
   <link rel="stylesheet" href="responsive.css">
   <link rel="stylesheet" href="case-study.css">
@@ -2064,6 +2075,48 @@
           </ul>
         </div>
       </div>
+
+      <div class="logo-exploration">
+        <h3 class="brand-title">Logo Exploration &amp; Concept Rounds</h3>
+        <p class="cs-body-p">Before the final heritage mark, I explored eight directions around savings, location and hospitality. Click any concept to enlarge.</p>
+        <figure class="logo-concept-strip zoomable">
+          <img src="logos/Logo-stay-saver.webp" alt="All StaySaver logo concepts side by side" width="4700" height="1273" loading="lazy" decoding="async">
+        </figure>
+        <div class="logo-concept-grid">
+        <figure class="logo-concept zoomable">
+          <img src="logos/Logo-stay-saver-01.webp" alt="StaySaver logo exploration: Concept 01 — dollar-S wordmark" width="2134" height="2134" loading="lazy" decoding="async">
+          <figcaption>Concept 01 — dollar-S wordmark</figcaption>
+        </figure>
+        <figure class="logo-concept zoomable">
+          <img src="logos/Logo-stay-saver-06.webp" alt="StaySaver logo exploration: Concept 02 — tropical location pin" width="2134" height="2134" loading="lazy" decoding="async">
+          <figcaption>Concept 02 — tropical location pin</figcaption>
+        </figure>
+        <figure class="logo-concept zoomable">
+          <img src="logos/Logo-stay-saver-07.webp" alt="StaySaver logo exploration: Concept 03 — resort skyline" width="2134" height="2134" loading="lazy" decoding="async">
+          <figcaption>Concept 03 — resort skyline</figcaption>
+        </figure>
+        <figure class="logo-concept zoomable">
+          <img src="logos/Logo-stay-saver-10.webp" alt="StaySaver logo exploration: Concept 04 — building monogram lockup" width="2134" height="2134" loading="lazy" decoding="async">
+          <figcaption>Concept 04 — building monogram lockup</figcaption>
+        </figure>
+        <figure class="logo-concept zoomable">
+          <img src="logos/Logo-stay-saver-12.webp" alt="StaySaver logo exploration: Concept 05 — home savings wallet" width="2134" height="2134" loading="lazy" decoding="async">
+          <figcaption>Concept 05 — home savings wallet</figcaption>
+        </figure>
+        <figure class="logo-concept zoomable">
+          <img src="logos/Logo-stay-saver-14.webp" alt="StaySaver logo exploration: Concept 06 — savings location pin" width="2134" height="2134" loading="lazy" decoding="async">
+          <figcaption>Concept 06 — savings location pin</figcaption>
+        </figure>
+        <figure class="logo-concept zoomable">
+          <img src="logos/Logo-1.webp" alt="StaySaver logo exploration: Concept 07 — sunrise home" width="2134" height="2134" loading="lazy" decoding="async">
+          <figcaption>Concept 07 — sunrise home</figcaption>
+        </figure>
+        <figure class="logo-concept zoomable">
+          <img src="logos/Logo-4.webp" alt="StaySaver logo exploration: Concept 08 — navy savings pin" width="2134" height="2134" loading="lazy" decoding="async">
+          <figcaption>Concept 08 — navy savings pin</figcaption>
+        </figure>
+        </div>
+      </div>
     </section>
 
     <!-- ==========================================================================
@@ -2091,7 +2144,7 @@
         </div>
 
         <video class="hero-mockup-video" autoplay loop muted playsinline controls poster="Staysaver-video-moc.webp" preload="metadata">
-          <source src="stay-saver.mp4" type="video/mp4">
+          <source src="stay-saver-1280.mp4" type="video/mp4">
           Your browser does not support HTML5 video playback.
         </video>
 

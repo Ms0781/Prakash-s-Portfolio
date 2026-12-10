@@ -1763,6 +1763,15 @@
         padding: 1.25rem;
       }
     }
+    .pms-gallery { margin-top: 40px; }
+    .pms-gallery-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary, #0f172a); }
+    .pms-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .pms-gallery-item { margin: 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-surface, #fff); }
+    .pms-gallery-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .pms-gallery-item img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; cursor: zoom-in; background: #fff; }
+    .pms-gallery-item:last-child:nth-child(odd) img { aspect-ratio: auto; }
+    .pms-gallery-item figcaption { padding: 10px 14px; font-size: 0.82rem; color: var(--text-secondary, #475569); }
+    @media (max-width: 760px) { .pms-gallery-grid { grid-template-columns: 1fr; } }
   </style>
   <link rel="stylesheet" href="responsive.css">
   <link rel="stylesheet" href="case-study.css">
@@ -2789,6 +2798,32 @@
         </div>
 
       </div>
+
+      <div class="pms-gallery">
+        <h3 class="pms-gallery-title">More Screens &amp; Device Mockups</h3>
+        <div class="pms-gallery-grid">
+          <figure class="pms-gallery-item">
+            <img src="pms/gallery-dashboard-1-1600.webp" data-full="pms/ai-dashbord.webp" alt="AI clinical dashboard on a laptop — session list view" class="zoomable" loading="lazy" decoding="async">
+            <figcaption>AI clinical dashboard on a laptop — session list view</figcaption>
+          </figure>
+          <figure class="pms-gallery-item">
+            <img src="pms/gallery-dashboard-2-1600.webp" data-full="pms/ai-dashbord-2.webp" alt="AI clinical dashboard on a laptop — new session form" class="zoomable" loading="lazy" decoding="async">
+            <figcaption>AI clinical dashboard on a laptop — new session form</figcaption>
+          </figure>
+          <figure class="pms-gallery-item">
+            <img src="pms/gallery-dashboard-3-1600.webp" data-full="pms/ai-dashbord-3.webp" alt="AI clinical dashboard on a laptop — Good Morning home" class="zoomable" loading="lazy" decoding="async">
+            <figcaption>AI clinical dashboard on a laptop — Good Morning home</figcaption>
+          </figure>
+          <figure class="pms-gallery-item">
+            <img src="pms/gallery-super-doctor-1600.webp" data-full="pms/Doctor-list.webp" alt="Super Doctor roster table on a laptop" class="zoomable" loading="lazy" decoding="async">
+            <figcaption>Super Doctor roster table on a laptop</figcaption>
+          </figure>
+          <figure class="pms-gallery-item">
+            <img src="pms/pms-aipng.webp" data-full="pms/pms-aipng.webp" alt="AI home dashboard with live transcription and audio upload" class="zoomable" loading="lazy" decoding="async">
+            <figcaption>AI home dashboard with live transcription and audio upload</figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
 
     <!-- ==========================================================================
@@ -3212,7 +3247,7 @@
 
       document.querySelectorAll('.zoomable').forEach(img => {
         img.addEventListener('click', () => {
-          openLightbox(img.getAttribute('src'));
+          openLightbox(img.getAttribute('data-full') || img.getAttribute('src'));
         });
       });
 

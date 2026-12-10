@@ -14,3 +14,6 @@ Thumbs.db
 # Temporary / Scratch
 scratch/
 *.log
+
+# Raw full-size video exports (compressed copies live in assets/videos/)
+/assets/*.mp4
